@@ -96,7 +96,7 @@ class NotionService:
         try:
             # Retrieve database to get data sources (Notion API v2025-09-03)
             database = self.client.databases.retrieve(database_id=self.database_id)
-            data_sources = database.get("data_sources", [])  # ty:ignore[unresolved-attribute]
+            data_sources = database.get("data_sources", [])  # ty:ignore[missing-union-attribute]
 
             if not data_sources:
                 msg = "Database has no data sources"
@@ -109,7 +109,7 @@ class NotionService:
                 raise DatabasePropertyValidationError(msg)  # noqa: TRY301
 
             data_source = self.client.data_sources.retrieve(data_source_id=data_source_id)
-            properties = data_source.get("properties", {})  # ty:ignore[unresolved-attribute]
+            properties = data_source.get("properties", {})  # ty:ignore[missing-union-attribute]
 
             if not properties:
                 msg = "Database has no properties"
@@ -174,7 +174,7 @@ class NotionService:
         try:
             # Step 1: Retrieve database to get data sources
             database = self.client.databases.retrieve(database_id=self.database_id)
-            data_sources = database.get("data_sources", [])  # ty:ignore[unresolved-attribute]
+            data_sources = database.get("data_sources", [])  # ty:ignore[missing-union-attribute]
 
             if not data_sources:
                 logger.warning("No data sources found in database")
@@ -823,7 +823,7 @@ class NotionService:
         try:
             # Step 1: Retrieve database to get data sources
             database = self.client.databases.retrieve(database_id=self.database_id)
-            data_sources = database.get("data_sources", [])  # ty:ignore[unresolved-attribute]
+            data_sources = database.get("data_sources", [])  # ty:ignore[missing-union-attribute]
 
             if not data_sources:
                 logger.warning("No data sources found in database")
@@ -895,11 +895,11 @@ class NotionService:
                     params["start_cursor"] = start_cursor
 
                 response = self.client.blocks.children.list(**params)
-                blocks = response.get("results", [])  # ty:ignore[unresolved-attribute]
+                blocks = response.get("results", [])  # ty:ignore[missing-union-attribute]
                 all_blocks.extend(blocks)
 
-                has_more = response.get("has_more", False)  # ty:ignore[unresolved-attribute]
-                start_cursor = response.get("next_cursor")  # ty:ignore[unresolved-attribute]
+                has_more = response.get("has_more", False)  # ty:ignore[missing-union-attribute]
+                start_cursor = response.get("next_cursor")  # ty:ignore[missing-union-attribute]
 
             # Recursively fetch child blocks if requested
             if recursive:

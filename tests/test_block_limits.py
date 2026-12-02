@@ -84,11 +84,11 @@ class TestBlockLimits:
         # Should have 2 code blocks (split by UTF-16 length)
         assert len(blocks) == 2
         assert all(block.type == "code" for block in blocks)
-        assert blocks[0].code["language"] == "python"  # ty:ignore[unresolved-attribute]
-        assert blocks[1].code["language"] == "python"  # ty:ignore[unresolved-attribute]
+        assert blocks[0].code["language"] == "python"  # ty:ignore[missing-union-attribute]
+        assert blocks[1].code["language"] == "python"  # ty:ignore[missing-union-attribute]
         # All blocks should be within UTF-16 limit
-        assert utf16_length(blocks[0].code["rich_text"][0]["text"]["content"]) <= 2000  # ty:ignore[unresolved-attribute]
-        assert utf16_length(blocks[1].code["rich_text"][0]["text"]["content"]) <= 2000  # ty:ignore[unresolved-attribute]
+        assert utf16_length(blocks[0].code["rich_text"][0]["text"]["content"]) <= 2000  # ty:ignore[missing-union-attribute]
+        assert utf16_length(blocks[1].code["rich_text"][0]["text"]["content"]) <= 2000  # ty:ignore[missing-union-attribute]
 
     def test_converter_handles_multiple_long_code_blocks(self) -> None:
         """Test that converter handles multiple long code blocks in the same page."""
